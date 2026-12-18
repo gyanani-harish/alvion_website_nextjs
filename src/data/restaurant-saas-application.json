@@ -1,0 +1,163 @@
+{
+  "id": "restaurant-saas-application",
+  "title": "Multi-Tenant Restaurant SaaS Platform",
+  "description": "Multi-Tenant Restaurant SaaS & Ordering Platform",
+  "industry": "Food & Beverage / Hospitality / SaaS",
+  "projectType": "Multi-Tenant SaaS Web Application",
+  "platform": "Next.js & Cloud SaaS Architecture",
+  "overview": [
+    "The Restaurant SaaS Application is a centralized, multi-tenant platform built to onboard, brand, and manage multiple restaurant businesses from a single SuperAdmin control plane. Each restaurant tenant receives its own customized customer-facing ordering storefront and dedicated admin dashboard.",
+    "Designed for hospitality groups and SaaS operators, the platform unifies tenant lifecycle management, live branding previews, owner credential provisioning, and real-time order and revenue analytics into one intuitive interface.",
+    "By replacing fragmented single-tenant setups with a scalable multi-tenant architecture, operators can launch new restaurant brands rapidly, enforce consistent system settings, and monitor platform-wide performance in real time."
+  ],
+  "problemIntro": "Managing multiple restaurant brands across separate installations created operational overhead, inconsistent branding, and limited visibility into platform-wide performance:",
+  "problems": [
+    {
+      "title": "Fragmented Restaurant Operations",
+      "desc": "Each restaurant required separate deployments and manual configuration, slowing down onboarding for new tenants."
+    },
+    {
+      "title": "Slow Branding & Storefront Updates",
+      "desc": "Updating logos, themes, and brand identities across customer-facing ordering screens and admin portals required developer intervention."
+    },
+    {
+      "title": "No Centralized Platform Analytics",
+      "desc": "Platform owners lacked a unified view of active vs. pending tenants, total platform orders, and aggregated revenue."
+    },
+    {
+      "title": "Complex Access & Credential Management",
+      "desc": "Provisioning and securing owner credentials across multiple restaurant tenants was manual and error-prone."
+    }
+  ],
+  "solution": [
+    "We architected a multi-tenant Restaurant SaaS platform anchored by a SuperAdmin Platform Control dashboard that provides real-time visibility into total restaurants, active tenants, inactive or pending accounts, platform orders, and total revenue.",
+    "A built-in Live Branding Preview engine allows administrators to customize logos and tenant identities with changes propagating instantly across both customer-facing ordering screens and individual restaurant admin dashboards.",
+    "Dedicated modules for Manage Restaurants, Owner Credentials, and System Settings streamline tenant onboarding, role-based access control, and platform-wide governance from a single workspace."
+  ],
+  "modules": [
+    {
+      "num": "01",
+      "title": "Dashboard Overview & Analytics",
+      "desc": "Track total restaurants, active tenants, pending onboardings, platform orders, and aggregated revenue in real time."
+    },
+    {
+      "num": "02",
+      "title": "Logo & Live Branding Preview",
+      "desc": "Customize tenant logos and themes with instant synchronization across ordering screens and admin dashboards."
+    },
+    {
+      "num": "03",
+      "title": "Manage Restaurants",
+      "desc": "Onboard, activate, suspend, and monitor all restaurant tenants from a unified directory with search."
+    },
+    {
+      "num": "04",
+      "title": "Owner Credentials & Access",
+      "desc": "Provision and manage secure login credentials and permissions for individual restaurant owners."
+    },
+    {
+      "num": "05",
+      "title": "Customer Ordering Storefronts",
+      "desc": "Tenant-branded digital ordering experiences tailored for each restaurant's menu and identity."
+    },
+    {
+      "num": "06",
+      "title": "System Settings & Governance",
+      "desc": "Configure global platform rules, notifications, theme preferences, and multi-tenant defaults."
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "100%",
+      "label": "Multi-Tenant Control"
+    },
+    {
+      "value": "Instant",
+      "label": "Live Branding Sync"
+    },
+    {
+      "value": "Real-Time",
+      "label": "Order & Revenue Tracking"
+    }
+  ],
+  "technologies": [
+    {
+      "name": "Next.js",
+      "icon": "https://cdn.simpleicons.org/nextdotjs/000000",
+      "bg": "bg-zinc-100/80"
+    },
+    {
+      "name": "React",
+      "icon": "https://cdn.simpleicons.org/react/61DAFB",
+      "bg": "bg-sky-50/60"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "https://cdn.simpleicons.org/typescript/3178C6",
+      "bg": "bg-blue-50/60"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "https://cdn.simpleicons.org/tailwindcss/06B6D4",
+      "bg": "bg-cyan-50/60"
+    },
+    {
+      "name": "Multi-Tenant SaaS Architecture",
+      "icon": "",
+      "bg": "bg-orange-50/60"
+    }
+  ],
+  "sliderImages": [
+    "/case-studies/restaurant-saas/preview-1.png",
+    "/case-studies/restaurant-saas/preview-2.png",
+    "/case-studies/restaurant-saas/preview-3.png",
+    "/case-studies/restaurant-saas/preview-4.png",
+    "/case-studies/restaurant-saas/preview-5.png",
+    "/case-studies/restaurant-saas/preview-6.png",
+    "/case-studies/restaurant-saas/preview-7.png",
+    "/case-studies/restaurant-saas/preview-8.png",
+    "/case-studies/restaurant-saas/preview-9.png",
+    "/case-studies/restaurant-saas/preview-10.png",
+    "/case-studies/restaurant-saas/preview-11.png",
+    "/case-studies/restaurant-saas/preview-18.png",
+    "/case-studies/restaurant-saas/preview-12.jpg",
+    "/case-studies/restaurant-saas/preview-13.jpg",
+    "/case-studies/restaurant-saas/preview-14.jpg",
+    "/case-studies/restaurant-saas/preview-15.jpg",
+    "/case-studies/restaurant-saas/preview-16.jpg",
+    "/case-studies/restaurant-saas/preview-17.png"
+  ],
+  "kpiStats": [
+    {
+      "title": "Tenant Onboarding Speed",
+      "value": "75%",
+      "trend": "75%",
+      "trendDirection": "up",
+      "sparklineData": [25, 40, 55, 65, 75, 88, 95],
+      "sparklineColor": "#f97316",
+      "iconType": "clock"
+    },
+    {
+      "title": "Branding Deployment Time",
+      "value": "90%",
+      "trend": "90%",
+      "trendDirection": "down",
+      "sparklineData": [95, 80, 60, 45, 30, 18, 10],
+      "sparklineColor": "#10b981",
+      "iconType": "document"
+    },
+    {
+      "title": "Platform Visibility",
+      "value": "100%",
+      "trend": "100%",
+      "trendDirection": "up",
+      "sparklineData": [30, 45, 60, 75, 85, 95, 100],
+      "sparklineColor": "#0ea5e9",
+      "iconType": "heart"
+    }
+  ],
+  "conclusion": [
+    "The Multi-Tenant Restaurant SaaS Platform empowers operators to scale effortlessly by managing multiple restaurant brands, live branding, owner credentials, and order analytics from a single SuperAdmin dashboard.",
+    "Values Delivered: ✓ Rapid Multi-Tenant Onboarding ✓ Instant Live Branding Preview ✓ Centralized Order & Revenue Analytics ✓ Secure Owner Credential Management ✓ Scalable Cloud SaaS Architecture"
+  ]
+}

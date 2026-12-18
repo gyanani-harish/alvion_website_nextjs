@@ -41,6 +41,13 @@ const retailCaseStudies = [
     date: "17/01/2026 · 1 min read",
     image: "/warehouse-banner.jpg",
     link: "/warehouse-management-system"
+  },
+    {
+    title: "RESTAURANT SAAS APPLICATION",
+    desc: "",
+    date: "18/12/2026 · 1 min read",
+    image: "/restaurant-saas-banner.webp",
+    link: "/restaurant-saas-application"
   }
 ];
 
