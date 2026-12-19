@@ -39,7 +39,7 @@ export default function Navbar() {
         {/* Official Logo */}
         <Link href="/" className="relative w-36 md:w-48 h-10 md:h-12 transition-all">
           <Image 
-            src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/YNqMEWZ1PXT9OR5G/whatsapp-image-2026-02-19-at-13.21.20-1-jNdlYe8brAIAZp6c.jpeg" 
+            src="/alvion-logo.jpg" 
             alt="Alvion Technologies logo" 
             fill
             sizes="(max-width: 768px) 144px, 192px"

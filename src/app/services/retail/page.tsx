@@ -73,8 +73,9 @@ export default function RetailPage() {
                   <Image 
                     src={study.image} 
                     alt={study.title} 
-                    fill 
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                    width={1200}
+                    height={800}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
                   />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2 tracking-wide group-hover:text-blue-600 transition-colors">
