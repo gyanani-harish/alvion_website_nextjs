@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alvion AI Copilot — Chatbot Sequence Diagram &amp; Flow</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.45);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.08);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    .diagram-wrap {
+      overflow-x: auto;
+      padding: 12px 0;
+    }
+    .diagram-wrap svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .step p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Alvion AI Copilot — Chatbot Sequence &amp; Flow</h1>
+      <p>Visual walkthrough of how a user query flows through <code>AICopilot.tsx</code>, <code>intentParser.ts</code>, <code>company-info.json</code>, and <code>api/chat/route.ts</code>.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Sequence Diagram (All Cases — Easy to Read)</h2>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor User
+    participant UI as AICopilot.tsx
+    participant Parser as intentParser.ts
+    participant Data as company-info.json
+    participant API as api/chat/route.ts
+    participant Groq as Groq AI
+
+    User->>UI: Clicks quick chip or sends message
+    UI->>UI: Show message, clear input & start typing dots
+    UI->>Parser: Check message (parseIntent)
+    Parser->>Parser: Detect language (hi / hinglish / en)
+
+    alt Common Question (Local Reply)
+        Parser->>Data: Get saved reply for topic & language
+        Data-->>Parser: Return saved reply
+        Parser-->>UI: Return local reply
+        UI->>UI: Wait 0.5s & stop typing dots
+        UI-->>User: Show reply (No AI API call)
+    else Custom Question (AI Backend)
+        Parser-->>UI: Return tag (Company / Market / General)
+        UI->>API: Send message, history & tag
+
+        opt If tag is Company (COMPANY_QUERY)
+            API->>Data: Get all Alvion company data
+            Data-->>API: Return projects, jobs & services
+        end
+
+        API->>API: Pick AI rules for this tag
+        API->>Groq: Send prompt & chat history
+
+        alt Groq AI succeeds
+            Groq-->>API: Return AI answer
+            API-->>UI: Send answer to chat
+        else Groq AI fails / error
+            API-->>UI: Send fallback email message
+        end
+
+        UI->>UI: Stop typing dots & scroll down
+        UI-->>User: Show AI reply (or offline error)
+    end
+        </pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. How Each Step Works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="badge">Step 1</span>
+          <h3>User Input in <code>AICopilot.tsx</code></h3>
+          <p><code>layout.tsx</code> mounts <code>&lt;AICopilot /&gt;</code> on all pages. Submitting the form or clicking a quick chip triggers <code>handleSendMessage</code>, adds the message to state, and turns on <code>isTyping</code>.</p>
+        </div>
+        <div class="step">
+          <span class="badge">Step 2</span>
+          <h3>Language &amp; Intent in <code>intentParser.ts</code></h3>
+          <p><code>parseIntent</code> detects <code>hi</code>, <code>hinglish</code>, or <code>en</code>, then checks regex patterns to classify the query as <code>LOCAL</code>, <code>COMPANY_QUERY</code>, <code>MARKET_QUERY</code>, or <code>GENERAL_QUERY</code>.</p>
+        </div>
+        <div class="step">
+          <span class="badge">Step 3A</span>
+          <h3>Instant Local Reply (Zero API Cost)</h3>
+          <p>For common questions (greetings, services, contact, timings, pricing, consultation, about, simple jobs), <code>chatbotResponses[category][lang]</code> is returned from <code>company-info.json</code> after a 500ms delay.</p>
+        </div>
+        <div class="step">
+          <span class="badge">Step 3B</span>
+          <h3>AI Fallback via <code>route.ts</code> &amp; Groq</h3>
+          <p>Other queries call <code>POST /api/chat</code>. <code>route.ts</code> picks a tailored <code>systemInstruction</code> (attaching <code>companyData</code> for <code>COMPANY_QUERY</code>) and calls Groq's <code>meta-llama/llama-4-scout-17b-16e-instruct</code> model.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. React + Express + MySQL Scenario (Sequence Diagram)</h2>
+      <p style="margin: 0 0 12px; color: var(--muted); font-size: 0.92rem;">
+        In a <strong>React + Express + MySQL</strong> stack, React cannot read MySQL directly—so both <strong>Local</strong> and <strong>AI</strong> queries go through the Express backend, which fetches saved replies or live company data from MySQL.
+      </p>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor User
+    participant UI as React (AICopilot.jsx)
+    participant Parser as intentParser.js
+    participant API as Express (/api/chat)
+    participant DB as MySQL DB
+    participant Groq as Groq AI
+
+    User->>UI: Clicks quick chip or sends message
+    UI->>UI: Show message, clear input & start typing dots
+    UI->>Parser: Detect language & question type
+    Parser-->>UI: Return tag (LOCAL / Company / Market / General)
+    UI->>API: POST /api/chat (message, history, tag, lang)
+
+    alt Common Question (LOCAL)
+        API->>DB: SELECT reply FROM chatbot_responses WHERE category & lang
+        DB-->>API: Return saved reply
+        API-->>UI: Send saved reply (0 AI API cost)
+    else Custom Question (AI Backend)
+        opt If tag is Company (COMPANY_QUERY)
+            API->>DB: SELECT projects, services, jobs FROM company tables
+            DB-->>API: Return live company data
+        end
+
+        API->>API: Build AI rules & prompt for this tag
+        API->>Groq: Send prompt & chat history
+
+        alt Groq AI succeeds
+            Groq-->>API: Return AI answer
+            API-->>UI: Send answer to React
+        else Groq AI fails / error
+            API-->>UI: Send fallback email message
+        end
+    end
+
+    UI->>UI: Stop typing dots & scroll down
+    UI-->>User: Show reply in chat (or offline error)
+        </pre>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: "default", securityLevel: "loose" });
+  </script>
+</body>
+</html>
