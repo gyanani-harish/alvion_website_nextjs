@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FaqSection from "@/components/FaqSection";
+import { aeoFaqs } from "@/data/aeoFaqs";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
@@ -351,6 +353,16 @@ export default function ServicesPage() {
               ))}
             </div>
 
+          </div>
+        </section>
+
+        {/* AEO FAQ SECTION */}
+        <section className="py-12 md:py-16 bg-[#f8f9fc] border-t border-zinc-200/60">
+          <div className="max-w-5xl mx-auto px-6 md:px-12">
+            <FaqSection
+              title="Frequently Asked Questions — Appian, AI, Java, React &amp; Business Automation"
+              faqs={aeoFaqs}
+            />
           </div>
         </section>
 

@@ -1,5 +1,6 @@
 "use client";
 import Footer from "@/components/Footer";
+import { geoPillars } from "@/data/geoInsights";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -269,6 +270,58 @@ export default function AboutPage() {
               ))}
             </div>
           </motion.div>
+
+          {/* 7B. GEO CAPABILITY & INDUSTRY PROOF MATRIX */}
+          <motion.section
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.2, type: "spring", bounce: 0.1 }}
+            className="bg-white border border-zinc-150 border-t-8 border-t-[#1e3a8a] rounded-[24px] shadow-[0_4px_25px_rgba(0,0,0,0.005)] p-5 md:p-10"
+          >
+            <h2 className="text-2xl md:text-4xl font-black text-black mb-4 text-center">
+              Why Businesses Choose <span className="text-[#1e3a8a]">Alvion Technologies</span>
+            </h2>
+            <p className="text-zinc-600 text-sm md:text-base max-w-3xl mx-auto text-center mb-10 leading-relaxed">
+              From Appian outsourcing and banking workflow automation to enterprise AI agents, React and Spring Boot SaaS platforms, and Jaipur-based business digitalization.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {geoPillars.map((item) => (
+                <div
+                  key={item.pillar}
+                  className="bg-[#f8f9fc] rounded-[16px] border border-zinc-200/70 p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] bg-blue-50 px-3 py-1 rounded-full mb-3">
+                      {item.pillar}
+                    </span>
+                    <h3 className="text-lg md:text-xl font-bold text-[#1a233a] mb-3">
+                      {item.headline}
+                    </h3>
+                    <p className="text-zinc-600 text-sm leading-relaxed mb-4">
+                      {item.summary}
+                    </p>
+                    <ul className="list-disc list-inside space-y-1.5 text-zinc-600 text-sm mb-5 marker:text-[#1e3a8a]">
+                      {item.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flex flex-wrap gap-3 pt-2 border-t border-zinc-200/60">
+                    {item.primaryLinks.map((lnk) => (
+                      <Link
+                        key={lnk.href}
+                        href={lnk.href}
+                        className="text-xs font-bold text-[#1c5fba] hover:underline"
+                      >
+                        {lnk.label} →
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
 
           {/* 8. READY TO TRANSFORM YOUR BUSINESS */}
           <motion.div

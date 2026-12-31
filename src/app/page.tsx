@@ -51,7 +51,7 @@ export default function Home() {
               transition={{ duration: 0.32, delay: 0.12 }}
               className="text-base md:text-lg text-zinc-100 max-w-3xl mx-auto mb-12 font-light leading-relaxed opacity-95"
             >
-              Alvion Technologies is a software development company based in Jaipur, India, specializing in Appian low-code development, AI-powered business automation, Java, React and React Native. We help businesses digitize operations, modernize enterprise applications and expand their engineering teams through dedicated developers and IT staff augmentation services.
+              Alleviate vision and accelerate innovation with our expert services.
             </motion.p>
             <motion.div 
               initial={{ opacity: 0, y: 30 }}

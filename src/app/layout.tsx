@@ -72,13 +72,24 @@ const organizationSchema = {
     addressRegion: "Rajasthan",
     addressCountry: "IN",
   },
+  areaServed: ["Jaipur", "Rajasthan", "India", "United States", "United Kingdom", "Global"],
+  sameAs: [
+    "https://www.linkedin.com/company/alvion-technologies/",
+    "https://www.instagram.com/alviontechnologies/",
+  ],
   knowsAbout: [
     "Appian development services",
     "Appian staff augmentation services",
+    "Appian and Java integration services",
+    "Appian workflow automation for banking",
     "AI-powered business process automation",
     "Appian and AI integration services",
+    "AI agent development services",
+    "Intelligent document processing solutions",
     "Java and Spring Boot development",
     "React and React Native development",
+    "Warehouse management software development",
+    "Custom CRM and ERP development in Jaipur",
   ],
 };
 

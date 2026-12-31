@@ -1,12 +1,27 @@
 "use client";
+import Link from "next/link";
 import { Phone, Mail } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaGoogle, FaWhatsapp } from "react-icons/fa";
+
+const seoLinks = [
+  { href: "/appian-development-services", label: "Appian Development Services" },
+  { href: "/hire-appian-developers", label: "Hire Appian Developers in India" },
+  { href: "/appian-staff-augmentation", label: "Appian Staff Augmentation Services" },
+  { href: "/appian-consulting", label: "Appian Consulting Services" },
+  { href: "/ai-development-services", label: "AI Development Company" },
+  { href: "/ai-agent-development", label: "AI Agent Development Services" },
+  { href: "/business-process-automation", label: "Business Process Automation" },
+  { href: "/reactjs-development", label: "React JS Development Company" },
+  { href: "/react-native-development", label: "React Native Development Company" },
+  { href: "/it-staff-augmentation", label: "IT Staff Augmentation India" },
+  { href: "/custom-software-development-jaipur", label: "Software Development Company in Jaipur" },
+];
 
 export default function Footer() {
   return (
     <footer className="bg-[#0d1b2a] text-white py-12 md:py-16">
       <div className="container mx-auto px-6 md:px-12 lg:max-w-7xl">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-12 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 items-start">
           
           {/* Left Column: Follow us */}
           <div className="flex flex-col">
@@ -24,6 +39,22 @@ export default function Footer() {
             <div className="text-white/80 text-[13px]">
               <p>© 2025. All rights reserved.</p>
             </div>
+          </div>
+
+          {/* Middle Column: SEO Service Links */}
+          <div className="flex flex-col">
+            <h2 className="text-xl md:text-[22px] font-bold mb-6 text-white tracking-wide">
+              Services
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] text-white/85">
+              {seoLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-white transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Right Column: Contact Information */}

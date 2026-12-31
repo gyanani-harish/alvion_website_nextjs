@@ -5,11 +5,17 @@ const BASE_URL = "https://alviontechnologies.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: Array<{ path: string; priority: number }> = [
     { path: "", priority: 1.0 },
-    { path: "/hire-appian-developers", priority: 0.95 },
     { path: "/appian-development-services", priority: 0.95 },
+    { path: "/hire-appian-developers", priority: 0.95 },
     { path: "/appian-staff-augmentation", priority: 0.95 },
+    { path: "/appian-consulting", priority: 0.9 },
     { path: "/ai-development-services", priority: 0.9 },
+    { path: "/ai-agent-development", priority: 0.9 },
     { path: "/business-process-automation", priority: 0.9 },
+    { path: "/reactjs-development", priority: 0.85 },
+    { path: "/react-native-development", priority: 0.85 },
+    { path: "/it-staff-augmentation", priority: 0.85 },
+    { path: "/custom-software-development-jaipur", priority: 0.85 },
     { path: "/services", priority: 0.85 },
     { path: "/services/intelligent-automation", priority: 0.85 },
     { path: "/services/banking", priority: 0.8 },

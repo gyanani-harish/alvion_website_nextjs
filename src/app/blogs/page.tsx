@@ -1,5 +1,7 @@
 "use client";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { aeoFaqs } from "@/data/aeoFaqs";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -80,6 +82,59 @@ export default function BlogsPage() {
               </Link>
             </div>
           </motion.div>
+
+          {/* AEO Knowledge Base: Direct Answers & Guides */}
+          <section className="w-full mt-10">
+            <JsonLd
+              data={{
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: aeoFaqs.map((item) => ({
+                  "@type": "Question",
+                  name: item.question,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: item.answer,
+                  },
+                })),
+              }}
+            />
+            <div className="mb-8 text-left">
+              <span className="text-[#1e3a8a] text-[11px] font-black uppercase tracking-[0.2em]">
+                AEO KNOWLEDGE BASE
+              </span>
+              <h2 className="text-2xl md:text-3xl font-black text-black mt-2">
+                Appian, AI, Java, React &amp; Business Automation Guides
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {aeoFaqs.map((item) => (
+                <article
+                  key={item.question}
+                  className="bg-white rounded-[16px] border border-zinc-200/80 p-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#1e3a8a] bg-blue-50 px-2.5 py-1 rounded-full mb-3">
+                      {item.category}
+                    </span>
+                    <h3 className="text-lg font-bold text-[#1a233a] mb-3 leading-snug">
+                      {item.question}
+                    </h3>
+                    <p className="text-zinc-600 text-sm leading-relaxed mb-4">
+                      {item.answer}
+                    </p>
+                  </div>
+                  <Link
+                    href={item.targetHref}
+                    className="text-xs font-bold uppercase tracking-wider text-[#1c5fba] hover:underline"
+                  >
+                    Explore Service →
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </section>
 
         </main>
         <Footer />
