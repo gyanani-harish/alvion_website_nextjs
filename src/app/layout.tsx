@@ -13,13 +13,39 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://alviontechnologies.netlify.app"),
-  title: "Alvion Technologies | Top Appian & Software Development Company in Jaipur",
-  description: "Alvion Technologies provides expert Appian low-code solutions, Java backend, React, and mobile app development. The leading IT company in Jaipur for digital transformation.",
-  keywords: ["Appian development company Jaipur", "Low-code solutions", "Java backend development", "React Native app development", "IT company in Jaipur"],
+  metadataBase: new URL("https://alviontechnologies.com"),
+  title: {
+    default: "Appian, AI & Software Development Company | Alvion Technologies",
+    template: "%s | Alvion Technologies",
+  },
+  description:
+    "Alvion Technologies provides Appian development, AI automation, Java, React and React Native development services. Hire dedicated developers in India.",
+  keywords: [
+    "Hire Appian developers in India",
+    "Appian development outsourcing company",
+    "Appian staff augmentation services",
+    "AI business process automation company",
+    "Appian and AI integration services",
+    "Appian development company in India",
+    "Appian development company in Jaipur",
+    "AI development company in India",
+    "Java development company in India",
+    "React JS development company in India",
+    "React Native development company in India",
+    "Business process automation company",
+  ],
   authors: [{ name: "Alvion Technologies" }],
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://alviontechnologies.com",
+    siteName: "Alvion Technologies",
+    title: "Appian, AI & Software Development Company | Alvion Technologies",
+    description:
+      "Alvion Technologies provides Appian development, AI automation, Java, React and React Native development services. Hire dedicated developers in India.",
   },
   manifest: "/site.webmanifest",
 };
@@ -31,6 +57,31 @@ export const viewport = {
 
 import Navbar from "@/components/Navbar";
 import AICopilot from "@/components/AICopilot";
+import JsonLd from "@/components/JsonLd";
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Alvion Technologies",
+  url: "https://alviontechnologies.com",
+  description:
+    "Alvion Technologies is a software development company based in Jaipur, India, specializing in Appian low-code development, AI-powered business automation, Java, React and React Native.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jaipur",
+    addressRegion: "Rajasthan",
+    addressCountry: "IN",
+  },
+  knowsAbout: [
+    "Appian development services",
+    "Appian staff augmentation services",
+    "AI-powered business process automation",
+    "Appian and AI integration services",
+    "Java and Spring Boot development",
+    "React and React Native development",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -42,6 +93,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <JsonLd data={organizationSchema} />
         <Navbar />
         {children}
         <AICopilot />

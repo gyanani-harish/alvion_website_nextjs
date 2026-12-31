@@ -41,9 +41,9 @@ export default function Home() {
                initial={{ opacity: 0, y: 30 }}
                animate={{ opacity: 1, y: 0 }}
                transition={{ duration: 0.32, delay: 0.04 }}
-               className="text-3xl md:text-5xl font-extrabold text-white mb-6 tracking-tight leading-tight"
+               className="text-3xl md:text-5xl font-extrabold text-white mb-6 tracking-tight leading-tight max-w-4xl"
             >
-              Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-blue-400 to-blue-500 drop-shadow-[0_0_15px_rgba(30,58,138,0.3)]">Software Solutions</span>
+              Appian, AI Automation &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-blue-400 to-blue-500 drop-shadow-[0_0_15px_rgba(30,58,138,0.3)]">Custom Software Development Company</span>
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0, y: 30 }}
@@ -51,7 +51,7 @@ export default function Home() {
               transition={{ duration: 0.32, delay: 0.12 }}
               className="text-base md:text-lg text-zinc-100 max-w-3xl mx-auto mb-12 font-light leading-relaxed opacity-95"
             >
-              Alleviate vision and accelerate innovation with our expert services.
+              Alvion Technologies is a software development company based in Jaipur, India, specializing in Appian low-code development, AI-powered business automation, Java, React and React Native. We help businesses digitize operations, modernize enterprise applications and expand their engineering teams through dedicated developers and IT staff augmentation services.
             </motion.p>
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
