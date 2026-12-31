@@ -67,7 +67,7 @@ export default function About() {
                   href="/about" 
                   className="inline-block px-8 py-3 bg-gradient-to-r from-zinc-950 to-[#1e3a8a] text-white font-bold rounded-full hover:shadow-[0_10px_25px_rgba(30,58,138,0.25)] hover:scale-105 transition-all duration-300 text-sm mb-12 uppercase tracking-wider"
                 >
-                  Learn More
+                  About Alvion Technologies
                 </Link>
               </motion.div>
 

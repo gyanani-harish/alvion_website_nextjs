@@ -43,7 +43,7 @@ export default function Home() {
                transition={{ duration: 0.32, delay: 0.04 }}
                className="text-3xl md:text-5xl font-extrabold text-white mb-6 tracking-tight leading-tight max-w-4xl"
             >
-              Appian, AI Automation &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-blue-400 to-blue-500 drop-shadow-[0_0_15px_rgba(30,58,138,0.3)]">Custom Software Development Company</span>
+              Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-blue-400 to-blue-500 drop-shadow-[0_0_15px_rgba(30,58,138,0.3)]">Software Solutions</span>
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0, y: 30 }}

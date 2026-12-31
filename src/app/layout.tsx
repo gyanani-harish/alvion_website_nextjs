@@ -46,6 +46,21 @@ export const metadata: Metadata = {
     title: "Appian, AI & Software Development Company | Alvion Technologies",
     description:
       "Alvion Technologies provides Appian development, AI automation, Java, React and React Native development services. Hire dedicated developers in India.",
+    images: [
+      {
+        url: "/alvion-logo.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Alvion Technologies - Appian, AI & Software Development Company",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Appian, AI & Software Development Company | Alvion Technologies",
+    description:
+      "Alvion Technologies provides Appian development, AI automation, Java, React and React Native development services. Hire dedicated developers in India.",
+    images: ["/alvion-logo.jpg"],
   },
   manifest: "/site.webmanifest",
 };
@@ -93,6 +108,17 @@ const organizationSchema = {
   ],
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Alvion Technologies",
+  url: "https://alviontechnologies.com",
+  publisher: {
+    "@type": "Organization",
+    name: "Alvion Technologies",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -105,6 +131,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
         <Navbar />
         {children}
         <AICopilot />
